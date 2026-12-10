@@ -11,12 +11,32 @@ const comics=[
 const saved=new Set(JSON.parse(localStorage.getItem('zipmm-saved')||'[]'));
 const grid=document.getElementById('comicGrid'),library=document.getElementById('libraryGrid');
 function card(c){return `<article class="comic-card"><div class="cover" style="--cover:${c.color}" data-read="${c.id}"><div class="cover-art">${c.symbol}</div><div><span class="cover-label">${c.tag}</span><h3>${c.title}</h3></div><button class="save-btn ${saved.has(c.id)?'saved':''}" data-save="${c.id}" aria-label="Save ${c.title}">${saved.has(c.id)?'♥':'♡'}</button></div><div class="comic-meta"><span>${c.genre}</span><span>${c.episodes} eps</span></div></article>`}
-function render(){grid.innerHTML=comics.slice(0,4).map(card).join('');library.innerHTML=[...saved].map(id=>comics.find(c=>c.id===id)).filter(Boolean).map(card).join('')||'<p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p>';document.getElementById('libraryCount').textContent=saved.size+' saved'}
+function render(){grid.innerHTML=comics.map(card).join('');library.innerHTML=[...saved].map(id=>comics.find(c=>c.id===id)).filter(Boolean).map(card).join('')||'<p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p>';document.getElementById('libraryCount').textContent=saved.size+' saved';updateCarouselProgress()}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function save(id){saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem('zipmm-saved',JSON.stringify([...saved]));render();toast(saved.has(id)?'Added to your library':'Removed from your library')}
 function openReader(id){const c=comics.find(x=>x.id===id);if(!c)return;document.getElementById('readerTitle').textContent=c.title;document.getElementById('readerContent').innerHTML='<div class="episode-panel">ZIPMM ORIGINAL<br>'+c.title+'<small>EPISODE 01 · A NEW BEGINNING</small></div>'+Array.from({length:5},(_,i)=>'<div class="episode-panel">'+(i===0?'Every story begins somewhere...':i===4?'TO BE CONTINUED':'✦')+'<small>COMIC PREVIEW PANEL '+(i+1)+'</small></div>').join('');document.getElementById('reader').classList.remove('hidden');document.body.style.overflow='hidden';document.getElementById('readerSave').textContent=saved.has(id)?'♥ Saved':'♡ Save';document.getElementById('readerSave').dataset.id=id}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-save]'),r=e.target.closest('[data-read]'),g=e.target.closest('[data-genre]');if(s){e.stopPropagation();save(Number(s.dataset.save))}else if(r)openReader(Number(r.dataset.read));else if(g){const genre=g.dataset.genre;grid.innerHTML=comics.filter(c=>c.genre.toLowerCase().includes(genre.toLowerCase())).map(card).join('')||'<p class="empty-state">More stories in this genre are coming soon.</p>';document.getElementById('explore').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-save]'),r=e.target.closest('[data-read]'),g=e.target.closest('[data-genre]');if(s){e.stopPropagation();save(Number(s.dataset.save))}else if(r)openReader(Number(r.dataset.read));else if(g){const genre=g.dataset.genre;grid.innerHTML=comics.filter(c=>c.genre.toLowerCase().includes(genre.toLowerCase())).map(card).join('')||'<p class="empty-state">More stories in this genre are coming soon.</p>';updateCarouselProgress();document.getElementById('explore').scrollIntoView({behavior:'smooth'})}});
 document.getElementById('closeReader').onclick=()=>{document.getElementById('reader').classList.add('hidden');document.body.style.overflow=''};document.getElementById('readerSave').onclick=e=>save(Number(e.currentTarget.dataset.id));
 const overlay=document.getElementById('searchOverlay');document.getElementById('searchToggle').onclick=()=>{overlay.classList.remove('hidden');document.getElementById('searchInput').focus()};document.getElementById('closeSearch').onclick=()=>overlay.classList.add('hidden');document.getElementById('searchInput').oninput=e=>{const q=e.target.value.toLowerCase();document.getElementById('searchResults').innerHTML=comics.filter(c=>(c.title+' '+c.genre).toLowerCase().includes(q)).map(c=>'<div class="result-row" data-result="'+c.id+'">'+c.title+'<small>'+c.genre+'</small></div>').join('')||'<p class="empty-state">No stories found.</p>'};document.getElementById('searchResults').onclick=e=>{const row=e.target.closest('[data-result]');if(row){overlay.classList.add('hidden');openReader(Number(row.dataset.result))}};
 document.getElementById('profileBtn').onclick=()=>toast('Account sign-in will be added with the backend setup.');document.getElementById('creatorBtn').onclick=()=>toast('Creator tools are planned for the next development stage.');document.getElementById('year').textContent=new Date().getFullYear();render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+/* Mouse, touch and arrow navigation for the comic carousel */
+const carousel=document.getElementById('comicGrid');
+const progress=document.getElementById('carouselProgress');
+const status=document.getElementById('carouselStatus');
+function updateCarouselProgress(){
+ if(!carousel||!progress||!status)return;
+ const max=Math.max(0,carousel.scrollWidth-carousel.clientWidth);
+ const ratio=max?carousel.scrollLeft/max:0;
+ progress.style.width=(Math.max(12.5,ratio*100))+'%';
+ const current=Math.min(comics.length,Math.max(1,Math.round(ratio*(comics.length-1))+1));
+ status.textContent=String(current).padStart(2,'0')+' / '+String(comics.length).padStart(2,'0');
+}
+document.getElementById('slidePrev').addEventListener('click',()=>carousel.scrollBy({left:-carousel.clientWidth*.82,behavior:'smooth'}));
+document.getElementById('slideNext').addEventListener('click',()=>carousel.scrollBy({left:carousel.clientWidth*.82,behavior:'smooth'}));
+carousel.addEventListener('scroll',updateCarouselProgress,{passive:true});
+carousel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carousel.scrollBy({left:carousel.clientWidth*.7,behavior:'smooth'});if(e.key==='ArrowLeft')carousel.scrollBy({left:-carousel.clientWidth*.7,behavior:'smooth'})});
+let dragStart=0,dragScroll=0,isDragging=false;
+carousel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){isDragging=true;dragStart=e.clientX;dragScroll=carousel.scrollLeft;carousel.classList.add('dragging')}});
+window.addEventListener('pointerup',()=>{isDragging=false;carousel.classList.remove('dragging')});
+carousel.addEventListener('pointermove',e=>{if(!isDragging)return;carousel.scrollLeft=dragScroll-(e.clientX-dragStart)});
