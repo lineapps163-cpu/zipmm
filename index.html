@@ -8,21 +8,21 @@
   <title>ZIPMM — Webtoon Universe</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
-</head>
+<style>.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.reader-episode-head{padding:18px 4px;text-align:center}.reader-episode-head select{background:#191923;color:white;border:1px solid #ffffff22;padding:8px;border-radius:8px}.reader-episode-head h2{font-size:20px;margin:12px 0}.reader-episode-head p{font-size:11px;color:#a5a1b2}.reader-pages img{display:block;width:100%;height:auto;margin:0 auto 2px;background:#090910}.reader-episode-nav{display:flex;justify-content:space-between;padding:18px 0}.reader-episode-nav button{background:#20202c;border:1px solid #ffffff22;padding:10px 14px;border-radius:20px}.reader-episode-nav button:disabled{opacity:.35}</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="ZIPMM home"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#explore">Explore</a><a href="#genres">Genres</a><a href="#library">My Library</a><a href="community.html">Community</a>
+      <a class="active" href="#home">Home</a><a href="webtoons.html">Webtoons</a><a href="#genres">Genres</a><a href="#library">My Library</a><a href="creator.html">Creator Studio</a><a href="community.html">Community</a>
     </nav>
     <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button><button class="profile-btn" id="profileBtn">Sign in</button></div>
   </header>
   <main id="home">
     <section class="hero">
-      <div class="hero-copy"><span class="eyebrow"><i></i> YOUR NEXT OBSESSION STARTS HERE</span><h1>Stories that<br><em>pull you in.</em></h1><p>Explore new worlds, unforgettable characters, and stories made for the scroll.</p><div class="hero-actions"><a class="primary-btn" href="#explore">Explore comics <span>↗</span></a><a class="text-btn" href="#library">Your library</a></div><div class="hero-note"><span class="avatar-stack"><b>✦</b><b>漫</b><b>♡</b></span><span>Made for comic lovers</span></div></div>
+      <div class="hero-copy"><span class="eyebrow"><i></i> YOUR NEXT OBSESSION STARTS HERE</span><h1>Stories that<br><em>pull you in.</em></h1><p>Explore new worlds, unforgettable characters, and stories made for the scroll.</p><div class="hero-actions"><a class="primary-btn" href="webtoons.html">Explore comics <span>↗</span></a><a class="text-btn" href="#library">Your library</a></div><div class="hero-note"><span class="avatar-stack"><b>✦</b><b>漫</b><b>♡</b></span><span>Made for comic lovers</span></div></div>
       <div class="hero-art" aria-label="Featured comic artwork"><div class="art-glow"></div><div class="poster poster-back"><span>THE LAST<br>MOON</span></div><div class="poster poster-front"><div class="poster-sky">✦　☾　✦</div><div class="poster-character">月</div><div class="poster-caption">A WORLD BEYOND<br>THE STARS</div></div><div class="floating-tag">✦ EDITOR'S PICK</div></div>
     </section>
-    <section class="section" id="explore"><div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Trending <em>now</em></h2><p class="section-hint">Swipe sideways to discover more stories.</p></div><div class="carousel-controls"><button class="carousel-arrow" id="slidePrev" aria-label="Previous comics">←</button><button class="carousel-arrow" id="slideNext" aria-label="Next comics">→</button></div></div><div class="comic-carousel" id="comicGrid" aria-label="Trending comics" tabindex="0"></div><div class="carousel-progress"><span id="carouselStatus">01 / 08</span><span class="progress-track"><i id="carouselProgress"></i></span></div></section>
+    <section class="section" id="explore"><div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Latest <em>Webtoons</em></h2><p class="section-hint">Published Webtoons from ZIPMM Creator Studio.</p></div><div class="carousel-controls"><button class="carousel-arrow" id="slidePrev" aria-label="Previous comics">←</button><button class="carousel-arrow" id="slideNext" aria-label="Next comics">→</button></div></div><div class="comic-carousel" id="comicGrid" aria-label="Trending comics" tabindex="0"></div><div class="carousel-progress"><span id="carouselStatus">01 / 08</span><span class="progress-track"><i id="carouselProgress"></i></span></div></section>
     <section class="genre-band" id="genres"><div><span class="eyebrow">FIND YOUR NEXT READ</span><h2>Pick a <em>mood.</em></h2></div><div class="genre-list"><button data-genre="Fantasy">✧ Fantasy</button><button data-genre="Romance">♡ Romance</button><button data-genre="Action">⚡ Action</button><button data-genre="Mystery">⌕ Mystery</button><button data-genre="Drama">☾ Drama</button></div></section>
     <section class="section library-section" id="library"><div class="section-heading"><div><span class="eyebrow">KEEP THE STORY GOING</span><h2>My <em>library</em></h2></div><span class="library-count" id="libraryCount">0 saved</span></div><div class="comic-grid" id="libraryGrid"><p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p></div></section>
     <section class="creator-cta"><div><span class="eyebrow">HAVE A STORY TO TELL?</span><h2>Your imagination.<br><em>Our canvas.</em></h2><p>ZIPMM is being built for readers and creators alike.</p></div><button class="outline-btn" id="creatorBtn">Creator space <span>↗</span></button></section>
@@ -31,6 +31,6 @@
   <div class="search-overlay hidden" id="searchOverlay"><div class="search-panel"><button class="close-btn" id="closeSearch" aria-label="Close">×</button><span class="eyebrow">FIND YOUR NEXT READ</span><input id="searchInput" type="search" placeholder="Search titles or genres..." autocomplete="off"><div id="searchResults"></div></div></div>
   <div class="reader hidden" id="reader"><div class="reader-bar"><button id="closeReader">← Back</button><strong id="readerTitle">ZIPMM Reader</strong><button id="readerSave">♡ Save</button></div><div class="reader-content" id="readerContent"></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="supabase-config.js"></script><script src="app.js"></script>
 </body>
 </html>
