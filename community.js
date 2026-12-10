@@ -301,7 +301,7 @@ function setupRealtime(){
  .on('postgres_changes',{event:'*',schema:'public',table:'community_post_comments'},()=>loadFeed())
  .on('postgres_changes',{event:'*',schema:'public',table:'community_stories'},()=>loadStories())
  .on('postgres_changes',{event:'*',schema:'public',table:'community_follows'},()=>loadPeople())
- .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_notifications',filter:user?'recipient_id=eq.'+user.id:undefined},()=>loadNotifications())
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_notifications'},()=>loadNotifications())
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'community_messages'},payload=>{if(activeConversation&&payload.new?.conversation_id===activeConversation)loadMessages();})
  .subscribe();
 }
