@@ -19,5 +19,11 @@ Open `index.html` in a browser, or serve this folder with any static web server.
 3. Select **main** and **/(root)**, then Save.
 4. Wait for GitHub Pages to publish the site.
 
-## Next development stage
-This is currently a front-end prototype. Real accounts, cloud comic uploads, comments, creator tools, moderation, and admin permissions need a secure backend and database. Do not put private API keys in this repository.
+## Community preview added
+- Stories Feed entry point (publishing UI is planned for backend connection)
+- Community post composer with local image preview, likes, comments, and share action
+- Creator follow preview saved in this browser
+- Notifications and message preview
+- Creator Studio and Admin Dashboard preview panels
+
+These community interactions are currently browser-local demonstrations, not shared across users. Real sign-in, cloud uploads, stories, realtime chat, notifications, creator publishing, and secure admin permissions require a backend such as Supabase with database, authentication, storage, and row-level security. Never place service-role or private API keys in this repository.
