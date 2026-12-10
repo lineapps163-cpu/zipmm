@@ -11,7 +11,7 @@ const comics=[
 const saved=new Set(JSON.parse(localStorage.getItem('zipmm-saved')||'[]'));
 const grid=document.getElementById('comicGrid'),library=document.getElementById('libraryGrid');
 function card(c){return `<article class="comic-card"><div class="cover" style="--cover:${c.color}" data-read="${c.id}"><div class="cover-art">${c.symbol}</div><div><span class="cover-label">${c.tag}</span><h3>${c.title}</h3></div><button class="save-btn ${saved.has(c.id)?'saved':''}" data-save="${c.id}" aria-label="Save ${c.title}">${saved.has(c.id)?'♥':'♡'}</button></div><div class="comic-meta"><span>${c.genre}</span><span>${c.episodes} eps</span></div></article>`}
-function render(){grid.innerHTML=comics.map(card).join('');library.innerHTML=[...saved].map(id=>comics.find(c=>c.id===id)).filter(Boolean).map(card).join('')||'<p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p>';document.getElementById('libraryCount').textContent=saved.size+' saved';updateCarouselProgress()}
+function render(){grid.innerHTML=comics.map(card).join('');library.innerHTML=[...saved].map(id=>comics.find(c=>c.id===id)).filter(Boolean).map(card).join('')||'<p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p>';document.getElementById('libraryCount').textContent=saved.size+' saved'}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function save(id){saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem('zipmm-saved',JSON.stringify([...saved]));render();toast(saved.has(id)?'Added to your library':'Removed from your library')}
 function openReader(id){const c=comics.find(x=>x.id===id);if(!c)return;document.getElementById('readerTitle').textContent=c.title;document.getElementById('readerContent').innerHTML='<div class="episode-panel">ZIPMM ORIGINAL<br>'+c.title+'<small>EPISODE 01 · A NEW BEGINNING</small></div>'+Array.from({length:5},(_,i)=>'<div class="episode-panel">'+(i===0?'Every story begins somewhere...':i===4?'TO BE CONTINUED':'✦')+'<small>COMIC PREVIEW PANEL '+(i+1)+'</small></div>').join('');document.getElementById('reader').classList.remove('hidden');document.body.style.overflow='hidden';document.getElementById('readerSave').textContent=saved.has(id)?'♥ Saved':'♡ Save';document.getElementById('readerSave').dataset.id=id}
@@ -40,3 +40,5 @@ let dragStart=0,dragScroll=0,isDragging=false;
 carousel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){isDragging=true;dragStart=e.clientX;dragScroll=carousel.scrollLeft;carousel.classList.add('dragging')}});
 window.addEventListener('pointerup',()=>{isDragging=false;carousel.classList.remove('dragging')});
 carousel.addEventListener('pointermove',e=>{if(!isDragging)return;carousel.scrollLeft=dragScroll-(e.clientX-dragStart)});
+
+updateCarouselProgress();
