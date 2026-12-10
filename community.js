@@ -308,6 +308,6 @@ function setupRealtime(){
 $('#year').textContent=new Date().getFullYear();
 db.auth.onAuthStateChange((_event,session)=>{window.setTimeout(()=>refreshSession(session),0);});
 db.auth.getSession().then(({data})=>refreshSession(data.session));
-const postParam=new URL(location.href).searchParams.get('post');
+const pageParams=new URL(location.href).searchParams;if(pageParams.get('auth')==='1')setTimeout(()=>showAuth(false),500);\nconst postParam=pageParams.get('post');
 if(postParam){setTimeout(()=>{const target=$('#post-'+CSS.escape(postParam));target?.scrollIntoView({behavior:'smooth',block:'center'});},1800);}
 })();
