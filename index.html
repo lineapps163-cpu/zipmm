@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="ZIPMM — discover and read webtoons, one scroll at a time.">
+  <title>ZIPMM — Webtoon Universe</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ZIPMM home"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#explore">Explore</a><a href="#genres">Genres</a><a href="#library">My Library</a>
+    </nav>
+    <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button><button class="profile-btn" id="profileBtn">Sign in</button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow"><i></i> YOUR NEXT OBSESSION STARTS HERE</span><h1>Stories that<br><em>pull you in.</em></h1><p>Explore new worlds, unforgettable characters, and stories made for the scroll.</p><div class="hero-actions"><a class="primary-btn" href="#explore">Explore comics <span>↗</span></a><a class="text-btn" href="#library">Your library</a></div><div class="hero-note"><span class="avatar-stack"><b>✦</b><b>漫</b><b>♡</b></span><span>Made for comic lovers</span></div></div>
+      <div class="hero-art" aria-label="Featured comic artwork"><div class="art-glow"></div><div class="poster poster-back"><span>THE LAST<br>MOON</span></div><div class="poster poster-front"><div class="poster-sky">✦　☾　✦</div><div class="poster-character">月</div><div class="poster-caption">A WORLD BEYOND<br>THE STARS</div></div><div class="floating-tag">✦ EDITOR'S PICK</div></div>
+    </section>
+    <section class="section" id="explore"><div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Trending <em>now</em></h2></div><a class="see-all" href="#all-comics">View all <span>→</span></a></div><div class="comic-grid" id="comicGrid"></div></section>
+    <section class="genre-band" id="genres"><div><span class="eyebrow">FIND YOUR NEXT READ</span><h2>Pick a <em>mood.</em></h2></div><div class="genre-list"><button data-genre="Fantasy">✧ Fantasy</button><button data-genre="Romance">♡ Romance</button><button data-genre="Action">⚡ Action</button><button data-genre="Mystery">⌕ Mystery</button><button data-genre="Drama">☾ Drama</button></div></section>
+    <section class="section library-section" id="library"><div class="section-heading"><div><span class="eyebrow">KEEP THE STORY GOING</span><h2>My <em>library</em></h2></div><span class="library-count" id="libraryCount">0 saved</span></div><div class="comic-grid" id="libraryGrid"><p class="empty-state">Your saved stories will appear here. Tap ♡ on any comic to keep it close.</p></div></section>
+    <section class="creator-cta"><div><span class="eyebrow">HAVE A STORY TO TELL?</span><h2>Your imagination.<br><em>Our canvas.</em></h2><p>ZIPMM is being built for readers and creators alike.</p></div><button class="outline-btn" id="creatorBtn">Creator space <span>↗</span></button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a><span>Stories for every scroll.</span><span>© <span id="year"></span> ZIPMM</span></footer>
+  <div class="search-overlay hidden" id="searchOverlay"><div class="search-panel"><button class="close-btn" id="closeSearch" aria-label="Close">×</button><span class="eyebrow">FIND YOUR NEXT READ</span><input id="searchInput" type="search" placeholder="Search titles or genres..." autocomplete="off"><div id="searchResults"></div></div></div>
+  <div class="reader hidden" id="reader"><div class="reader-bar"><button id="closeReader">← Back</button><strong id="readerTitle">ZIPMM Reader</strong><button id="readerSave">♡ Save</button></div><div class="reader-content" id="readerContent"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
