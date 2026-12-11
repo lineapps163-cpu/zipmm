@@ -35,9 +35,17 @@ loadTitles();if('serviceWorker'in navigator&&location.protocol.startsWith('http'
 const menuToggle=$('menuToggle'),mainNav=$('mainNav');
 function closeMenu(){if(!menuToggle||!mainNav)return;mainNav.classList.remove('nav-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation')}
 if(menuToggle&&mainNav){
- menuToggle.onclick=()=>{const open=!mainNav.classList.contains('nav-open');mainNav.classList.toggle('nav-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
- mainNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
- document.addEventListener('click',e=>{if(!mainNav.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
+ const setMenu=open=>{
+  mainNav.classList.toggle('nav-open',open);
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  menuToggle.textContent=open?'✕':'☰';
+ };
+ setMenu(false);
+ menuToggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setMenu(!mainNav.classList.contains('nav-open'))});
+ mainNav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+ document.addEventListener('click',e=>{if(!mainNav.contains(e.target)&&!menuToggle.contains(e.target))setMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 }
 
 
