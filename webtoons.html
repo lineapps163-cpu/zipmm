@@ -10,9 +10,54 @@
 .webtoon-card img,.flip-card img,.flip-placeholder{width:100%;aspect-ratio:3/4;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:#aaa;font-size:36px}
 .webtoon-card div,.flip-card div:last-child{padding:12px}.webtoon-card b,.flip-card b{display:block;font-size:14px}.webtoon-card p,.flip-card small{color:var(--muted);font-size:10px;line-height:1.5;margin:7px 0 0}.empty{padding:30px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.webtoon-grid,.flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.catalog{padding:28px 4% 60px}.browse-tab{flex:1;padding:11px 8px}}
+.admin-entry{margin:26px 0}.admin-entry[hidden],.admin-panel[hidden]{display:none}.admin-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:12px}.admin-panel h2{margin:0 0 8px}.admin-form{display:grid;gap:11px;padding:16px 0;border-bottom:1px solid var(--line)}.admin-form label{display:grid;gap:6px;color:var(--muted);font-size:12px}.admin-form input,.admin-form textarea,.admin-form select{box-sizing:border-box;width:100%;min-width:0;background:#101018;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}.admin-form textarea{min-height:70px}.admin-check{display:flex!important;grid-template-columns:auto 1fr;align-items:center}.admin-check input{width:auto}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.admin-row button{flex:none}
 </style></head><body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a><nav class="desktop-nav"><a href="index.html">Home</a><a class="active" href="webtoons.html">Browse</a><a href="community.html">Community</a></nav></header>
 <main class="catalog"><span class="eyebrow">DISCOVER • READ • ENJOY</span><h1>ZIPMM <em>Browse</em></h1><p class="catalog-intro">Webtoon နဲ့ PDF FlipBook စာအုပ်တွေကို တစ်နေရာတည်းမှာ ရှာဖွေဖတ်ရှုနိုင်ပါတယ်။</p>
+<section class="admin-entry" id="adminEntry" hidden>
+  <button class="browse-tab" id="adminToggle" type="button">Admin Panel</button>
+  <div class="admin-panel" id="adminPanel" hidden>
+    <h2>ZIPMM Admin</h2>
+    <p class="catalog-intro">Owner Account ဖြင့်သာ Webtoon နှင့် PDF FlipBook တင်နိုင်ပါသည်။</p>
+    <form id="adminLogin" class="admin-form">
+      <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
+      <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+      <button class="browse-tab" type="submit">Admin Sign in</button>
+    </form>
+    <p id="adminStatus" class="empty" role="status"></p>
+    <div id="adminTools" hidden>
+      <div class="admin-head"><b>Content Manager</b><button class="browse-tab" id="adminSignOut" type="button">Sign out</button></div>
+      <form id="adminSeriesForm" class="admin-form">
+        <h3>Webtoon အသစ်တင်ရန်</h3>
+        <label>Webtoon အမည်<input id="seriesTitle" maxlength="120" required></label>
+        <label>အကြောင်းအရာ<textarea id="seriesSynopsis" maxlength="2000"></textarea></label>
+        <label>Genre (comma ဖြင့်ခွဲပါ)<input id="seriesGenres" placeholder="Action, Fantasy"></label>
+        <label>Cover ပုံ<input id="seriesCover" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label>
+        <button class="browse-tab" type="submit">Create Webtoon</button>
+      </form>
+      <form id="adminEpisodeForm" class="admin-form">
+        <h3>Episode တင်ရန်</h3>
+        <label>Webtoon ရွေးရန်<select id="episodeSeries" required><option value="">Webtoon ရွေးပါ</option></select></label>
+        <label>Episode နံပါတ်<input id="episodeNumber" type="number" min="1" step="1" value="1" required></label>
+        <label>Episode ခေါင်းစဉ်<input id="episodeTitle" maxlength="120" required></label>
+        <label>အကြောင်းအရာ<textarea id="episodeSynopsis" maxlength="2000"></textarea></label>
+        <label>စာမျက်နှာပုံများ (အစဉ်လိုက်၊ အများဆုံး 30 ပုံ)<input id="episodePages" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple required></label>
+        <button class="browse-tab" type="submit">Upload Episode</button>
+      </form>
+      <form id="adminFlipbookForm" class="admin-form">
+        <h3>PDF 3D FlipBook တင်ရန်</h3>
+        <label>စာအုပ်အမည်<input id="flipbookTitle" maxlength="160" required></label>
+        <label>အကြောင်းအရာ<textarea id="flipbookDescription" maxlength="2000"></textarea></label>
+        <label>Cover ပုံ (optional)<input id="flipbookCover" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+        <label>PDF ဖိုင် (50 MB အထိ)<input id="flipbookPdf" type="file" accept="application/pdf,.pdf" required></label>
+        <label class="admin-check"><input id="flipbookPublish" type="checkbox" checked> တင်ပြီးတာနဲ့ Publish လုပ်မယ်</label>
+        <button class="browse-tab" type="submit">Upload FlipBook</button>
+      </form>
+      <h3>မင်းတင်ထားသော Webtoons</h3><div id="adminSeriesList"></div>
+      <h3>မင်းတင်ထားသော FlipBooks</h3><div id="adminFlipbookList"></div>
+    </div>
+  </div>
+</section>
 <div class="browse-tabs" role="tablist" aria-label="Browse categories"><button class="browse-tab" id="webtoonTab" role="tab" aria-selected="true" aria-controls="webtoonPanel">Webtoons</button><button class="browse-tab" id="flipbookTab" role="tab" aria-selected="false" aria-controls="flipbookPanel">3D FlipBooks</button></div>
 <section id="webtoonPanel" role="tabpanel" aria-labelledby="webtoonTab"><div id="webtoonGrid" class="webtoon-grid"><p class="empty">Webtoon များကို ဖတ်ရှုနေပါသည်…</p></div></section>
 <section id="flipbookPanel" role="tabpanel" aria-labelledby="flipbookTab" hidden><div id="flipbookGrid" class="flip-grid"><p class="empty">FlipBook များကို ဖတ်ရှုနေပါသည်…</p></div></section>
