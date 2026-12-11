@@ -32,22 +32,7 @@ function updateProgress(){if(!carousel||!progress||!status)return;const max=Math
 if(carousel)carousel.addEventListener('scroll',updateProgress,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();overlay.classList.add('hidden');if(!$('reader').classList.contains('hidden')){$('reader').classList.add('hidden');document.body.style.overflow=''}}});
 loadTitles();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const menuToggle=$('menuToggle'),mainNav=$('mainNav');
-function closeMenu(){if(!menuToggle||!mainNav)return;mainNav.classList.remove('nav-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation')}
-if(menuToggle&&mainNav){
- const setMenu=open=>{
-  mainNav.classList.toggle('nav-open',open);
-  menuToggle.setAttribute('aria-expanded',String(open));
-  menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  menuToggle.textContent=open?'✕':'☰';
- };
- setMenu(false);
- menuToggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setMenu(!mainNav.classList.contains('nav-open'))});
- mainNav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
- document.addEventListener('click',e=>{if(!mainNav.contains(e.target)&&!menuToggle.contains(e.target))setMenu(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-}
-
+function closeMenu(){const nav=$('mainNav'),btn=$('menuToggle');if(nav)nav.classList.remove('nav-open');if(btn){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open navigation');btn.textContent='☰'}}
 
 // Horizontal shelf navigation used by every homepage carousel.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll][data-target]');if(!b)return;const el=$(b.dataset.target);if(el)el.scrollBy({left:Number(b.dataset.scroll)*el.clientWidth*.82,behavior:'smooth'})});
