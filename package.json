@@ -1,0 +1,18 @@
+{
+  "name": "zipmm-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZIPMM Android app wrapper",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "android:add": "npx cap add android",
+    "android:sync": "npm run copy:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
