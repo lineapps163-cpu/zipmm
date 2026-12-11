@@ -1,5 +1,12 @@
 (()=>{'use strict';
-const $=s=>document.querySelector(s),cfg=window.ZIPMM_SUPABASE,db=window.supabase.createClient(cfg.url,cfg.publishableKey),bucket='zipmm-webtoons';
+const $=s=>document.querySelector(s),cfg=window.ZIPMM_SUPABASE;
+const loginForm=$('#adminLogin'),loginStatus=$('#adminStatus');
+if(!window.supabase?.createClient||!cfg?.url||!cfg?.publishableKey){
+  if(loginStatus)loginStatus.textContent='Login စနစ် မဖွင့်နိုင်ပါ။ Internet ချိတ်ဆက်မှုကို စစ်ပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။';
+  console.error('ZIPMM: Supabase client/config unavailable');
+  return;
+}
+const db=window.supabase.createClient(cfg.url,cfg.publishableKey),bucket='zipmm-webtoons';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=p=>db.storage.from(bucket).getPublicUrl(p).data.publicUrl;
 let owner=null,series=[],seasonsByTitle={};
@@ -11,7 +18,23 @@ async function upload(file,folder){const ext=(file.name.split('.').pop()||'jpg')
 async function loadAdminLists(){const {data,error}=await db.from('titles').select('id,title_my,is_published').eq('content_type','series').order('created_at',{ascending:false});if(error){status(error.message);return}series=data||[];$('#episodeSeries').innerHTML='<option value="">Webtoon ရွေးပါ</option>'+series.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.title_my)+'</option>').join(''); await loadSeasonChoices($('#episodeSeries').value);$('#adminSeriesList').innerHTML=series.map(s=>'<div class="admin-row"><span>'+esc(s.title_my)+' · '+(s.is_published?'Published':'Draft')+'</span>'+(s.is_published?'':'<button class="browse-tab" data-publish="'+esc(s.id)+'">Publish</button>')+'</div>').join('')||'<p class="empty">Webtoon မရှိသေးပါ။</p>';const {data:books,error:be}=await db.from('flipbooks').select('id,title,is_published').order('created_at',{ascending:false});if(be){status(be.message);return}$('#adminFlipbookList').innerHTML=(books||[]).map(b=>'<div class="admin-row"><span>'+esc(b.title)+' · '+(b.is_published?'Published':'Draft')+'</span></div>').join('')||'<p class="empty">FlipBook မရှိသေးပါ။</p>'}
 async function loadSeasonChoices(titleId){const sel=$('#episodeSeason');if(!sel)return;sel.innerHTML='<option value="">Season ရွေးပါ</option>';if(!titleId)return;const {data,error}=await db.from('seasons').select('id,season_number,title_my').eq('title_id',titleId).order('season_number');if(error){status(error.message);return}for(const s of(data||[])){const o=document.createElement('option');o.value=s.id;o.textContent=(s.title_my||('Season '+s.season_number))+' (#'+s.season_number+')';sel.append(o)}}
 async function verifySession(session){owner=null;$('#adminTools').hidden=true;$('#webtoonAdminTools').hidden=true;$('#flipbookAdminTools').hidden=true;$('#adminLogin').hidden=false;if(!session?.user){status('Admin လုပ်ဆောင်ရန် Owner Account ဖြင့် ဝင်ပါ။');return}const {data,error}=await db.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(error||data?.role!=='owner'){await db.auth.signOut();status('ဒီ Account မှာ Admin / Owner ခွင့်ပြုချက်မရှိပါ။');return}owner=session.user;$('#adminLogin').hidden=true;$('#adminTools').hidden=false;$('#webtoonAdminTools').hidden=false;$('#flipbookAdminTools').hidden=false;status('Owner အဖြစ် ဝင်ရောက်ထားပါသည်။');await loadAdminLists()}
-$('#adminLogin').addEventListener('submit',async e=>{e.preventDefault();status('ဝင်ရောက်နေပါသည်…');const {data,error}=await db.auth.signInWithPassword({email:$('#adminEmail').value.trim(),password:$('#adminPassword').value});if(error){status(error.message);return}await verifySession(data.session)});
+async function handleOwnerLogin(e){
+ e.preventDefault();
+ const btn=loginForm.querySelector('button[type="submit"]');
+ if(btn)btn.disabled=true;
+ status('အကောင့်ဝင်နေပါသည်…');
+ try{
+  const email=$('#adminEmail').value.trim(),password=$('#adminPassword').value;
+  if(!email||!password){status('Email နဲ့ Password ဖြည့်ပေးပါ။');return}
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){status('Login မအောင်မြင်ပါ: '+error.message);return}
+  await verifySession(data.session);
+ }catch(err){
+  console.error('ZIPMM owner login error:',err);
+  status('Login လုပ်ရာတွင် ပြဿနာရှိနေပါသည်။ Internet ကိုစစ်ပြီး ပြန်ကြိုးစားပါ။');
+ }finally{if(btn)btn.disabled=false}
+}
+loginForm.addEventListener('submit',handleOwnerLogin);
 $('#adminSignOut').addEventListener('click',async()=>{await db.auth.signOut();owner=null;$('#adminTools').hidden=true;$('#webtoonAdminTools').hidden=true;$('#flipbookAdminTools').hidden=true;$('#adminLogin').hidden=false;status('Sign out လုပ်ပြီးပါပြီ။')});
 $('#adminSeriesForm').addEventListener('submit',async e=>{e.preventDefault();if(!owner)return;const btn=e.submitter;btn.disabled=true;try{const file=$('#seriesCover').files[0];if(!file)throw Error('Cover ပုံရွေးပါ။');const poster=await upload(file,'covers');const genres=$('#seriesGenres').value.split(',').map(x=>x.trim()).filter(Boolean);const {data:title,error}=await db.from('titles').insert({title_my:$('#seriesTitle').value.trim(),synopsis_my:$('#seriesSynopsis').value.trim(),content_type:'series',genres,poster_path:poster,is_published:false,uploaded_by:owner.id}).select().single();if(error)throw error;const {error:se}=await db.from('seasons').insert({title_id:title.id,season_number:1,title_my:'Season 1'});if(se)throw se;e.target.reset();status('Webtoon ကို Draft အဖြစ် သိမ်းပြီးပါပြီ။ Publish ခလုတ်နှိပ်ပြီး Browse မှာ ပြပါ။');await loadAdminLists()}catch(err){status('တင်မရပါ: '+(err.message||'Unknown error'))}finally{btn.disabled=false}});
 $('#episodeSeries').addEventListener('change',()=>loadSeasonChoices($('#episodeSeries').value));
@@ -21,6 +44,7 @@ $('#adminFlipbookForm').addEventListener('submit',async e=>{e.preventDefault();i
 $('#adminSeriesList').addEventListener('click',async e=>{const b=e.target.closest('[data-publish]');if(!b||!owner)return;b.disabled=true;const {error}=await db.from('titles').update({is_published:true}).eq('id',b.dataset.publish);if(error)status(error.message);else{status('Webtoon Publish လုပ်ပြီးပါပြီ။');await loadAdminLists();await loadWebtoons()}});
 $('#webtoonTab').addEventListener('click',()=>selectTab('webtoons'));$('#flipbookTab').addEventListener('click',()=>selectTab('flipbooks'));$('#webtoonGrid').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(card)location.href='reader.html?title='+encodeURIComponent(card.dataset.id)});
 selectTab(new URLSearchParams(location.search).get('tab')==='flipbooks'?'flipbooks':'webtoons',false);
-db.auth.getSession().then(({data})=>verifySession(data.session));db.auth.onAuthStateChange((_event,session)=>{verifySession(session)});
+db.auth.getSession().then(({data,error})=>{if(error)throw error;return verifySession(data.session)}).catch(err=>{console.error(err);status('အကောင့်စစ်ဆေးမရပါ။ Internet ချိတ်ဆက်မှုကို စစ်ပါ။')});
+db.auth.onAuthStateChange((_event,session)=>{verifySession(session).catch(err=>{console.error(err);status('အကောင့်အခြေအနေ စစ်ဆေးမရပါ။')})});
 loadWebtoons();loadFlipbooks();
 })();
