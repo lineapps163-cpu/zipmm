@@ -127,3 +127,12 @@ body.home-mangadex{background:#111113!important;color:#e5e5e7!important;font-fam
  .home-mangadex .update-row{min-height:68px}
 }
 @media(max-width:380px){.home-mangadex .comic-carousel{grid-auto-columns:39%!important}}
+
+/* Navigation and control feedback */
+.home-mangadex .menu-btn{cursor:pointer;min-width:34px;min-height:34px;border-radius:4px}
+.home-mangadex .menu-btn:focus-visible,.home-mangadex .desktop-nav a:focus-visible,
+.home-mangadex button:focus-visible,.home-mangadex a:focus-visible{outline:2px solid #e17a65!important;outline-offset:3px}
+.home-mangadex .desktop-nav.nav-open{display:flex}
+.home-mangadex .shelf-arrow:active,.home-mangadex .carousel-arrow:active,
+.home-mangadex .genre-list button:active{transform:scale(.96)}
+.home-mangadex .update-row:focus-visible{outline:2px solid #e17a65;outline-offset:-2px}
