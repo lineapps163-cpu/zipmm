@@ -14,8 +14,8 @@
 </style></head><body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a><nav class="desktop-nav"><a href="index.html">Home</a><a class="active" href="webtoons.html">Browse</a></nav></header>
 <main class="catalog"><span class="eyebrow">DISCOVER • READ • ENJOY</span><h1>ZIPMM <em>Browse</em></h1><p class="catalog-intro">Webtoon နဲ့ PDF FlipBook စာအုပ်တွေကို တစ်နေရာတည်းမှာ ရှာဖွေဖတ်ရှုနိုင်ပါတယ်။</p>
-<div class="browse-tabs" role="tablist" aria-label="Browse categories"><button class="browse-tab" id="webtoonTab" role="tab" aria-selected="true" aria-controls="webtoonPanel">Webtoons</button><button class="browse-tab" id="flipbookTab" role="tab" aria-selected="false" aria-controls="flipbookPanel">3D FlipBooks</button></div>
-<section id="webtoonPanel" role="tabpanel" aria-labelledby="webtoonTab"><section id="ownerAccess" class="admin-panel">
+<div class="browse-tabs" role="tablist" aria-label="Browse categories"><button class="browse-tab" id="webtoonTab" role="tab" aria-selected="true" aria-controls="webtoonPanel">Manga / Webtoon</button><button class="browse-tab" id="flipbookTab" role="tab" aria-selected="false" aria-controls="flipbookPanel">PDF 3D FlipBooks</button></div>
+<section id="webtoonPanel" role="tabpanel" aria-labelledby="webtoonTab"><p class="catalog-intro">Manga ဇာတ်လမ်းတွဲများ၊ Season နှင့် Episode များကို ဒီနေရာတွင် ဖတ်ရှု / တင်နိုင်ပါသည်။</p><section id="ownerAccess" class="admin-panel">
   <h3>Owner Login</h3>
   <form id="adminLogin" class="admin-form">
     <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
@@ -42,7 +42,7 @@
         <label>စာမျက်နှာပုံများ (အစဉ်လိုက်၊ အများဆုံး 30 ပုံ)<input id="episodePages" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple required></label>
         <button class="browse-tab" type="submit">Upload Episode</button>
       </form><h3>မင်းတင်ထားသော Webtoons</h3><div id="adminSeriesList"></div></div><div id="webtoonGrid" class="webtoon-grid"><p class="empty">Webtoon များကို ဖတ်ရှုနေပါသည်…</p></div></section>
-<section id="flipbookPanel" role="tabpanel" aria-labelledby="flipbookTab" hidden><div id="flipbookAdminTools" hidden class="admin-panel"><h3>3D FlipBooks စီမံရန်</h3><form id="adminFlipbookForm" class="admin-form">
+<section id="flipbookPanel" role="tabpanel" aria-labelledby="flipbookTab" hidden><p class="catalog-intro">PDF စာအုပ်များကို 3D စာမျက်နှာလှန်ပုံစံဖြင့် ဖတ်ရှု / တင်နိုင်ပါသည်။</p><div id="flipbookAdminTools" hidden class="admin-panel"><h3>3D FlipBooks စီမံရန်</h3><form id="adminFlipbookForm" class="admin-form">
         <h3>PDF 3D FlipBook တင်ရန်</h3>
         <label>စာအုပ်အမည်<input id="flipbookTitle" maxlength="160" required></label>
         <label>အကြောင်းအရာ<textarea id="flipbookDescription" maxlength="2000"></textarea></label>
