@@ -35,7 +35,8 @@
       </form><form id="adminEpisodeForm" class="admin-form">
         <h3>Episode တင်ရန်</h3>
         <label>Webtoon ရွေးရန်<select id="episodeSeries" required><option value="">Webtoon ရွေးပါ</option></select></label>
-        <label>Season ရွေးရန်<select id="episodeSeason" required><option value="">Season ရွေးပါ</option></select></label><button class="browse-tab" id="addSeasonBtn" type="button">＋ Season အသစ်ဖန်တီးရန်</button>
+        <label>Season ရွေးရန်<select id="episodeSeason" required><option value="">အရင် Webtoon ရွေးပါ</option></select></label>
+        <div class="season-create-row"><label>Season အမည်<input id="newSeasonName" type="text" maxlength="80" placeholder="ဥပမာ Season 2"></label><button class="browse-tab" id="addSeasonBtn" type="button">＋ Season အသစ်ဖန်တီးရန်</button></div>
         <label>Episode နံပါတ်<input id="episodeNumber" type="number" min="1" step="1" value="1" required></label>
         <label>Episode ခေါင်းစဉ်<input id="episodeTitle" maxlength="120" required></label>
         <label>အကြောင်းအရာ<textarea id="episodeSynopsis" maxlength="2000"></textarea></label>
@@ -52,4 +53,4 @@
         <button class="browse-tab" type="submit">Upload FlipBook</button>
       </form><h3>မင်းတင်ထားသော FlipBooks</h3><div id="adminFlipbookList"></div></div><div id="flipbookGrid" class="flip-grid"><p class="empty">FlipBook များကို ဖတ်ရှုနေပါသည်…</p></div></section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="supabase-config.js"></script><script src="webtoons.js?v=20261211-4"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="supabase-config.js"></script><script src="webtoons.js?v=20261211-5"></script></body></html>
