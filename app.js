@@ -26,7 +26,7 @@ $('readerSave').onclick=e=>save(e.currentTarget.dataset.id);
 const overlay=$('searchOverlay');$('searchToggle').onclick=()=>{overlay.classList.remove('hidden');$('searchInput').focus()};$('closeSearch').onclick=()=>overlay.classList.add('hidden');overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.add('hidden')});
 $('searchInput').oninput=e=>{const q=e.target.value.toLowerCase();$('searchResults').innerHTML=comics.filter(c=>(c.title_my+' '+(c.genres||[]).join(' ')+' '+(c.synopsis_my||'')).toLowerCase().includes(q)).map(c=>'<div class="result-row" data-result="'+c.id+'">'+esc(c.title_my)+'<small>'+esc((c.genres||[]).join(' · '))+'</small></div>').join('')||'<p class="empty-state">ရှာမတွေ့ပါ။</p>'};
 $('searchResults').onclick=e=>{const r=e.target.closest('[data-result]');if(r){overlay.classList.add('hidden');location.href='reader.html?title='+encodeURIComponent(r.dataset.result)}};
-$('profileBtn').onclick=()=>location.href='community.html?auth=1';$('year').textContent=new Date().getFullYear();
+$('profileBtn').onclick=()=>location.href='profile.html';$('year').textContent=new Date().getFullYear();
 const carousel=$('comicGrid'),progress=$('carouselProgress'),status=$('carouselStatus');
 function updateProgress(){if(!carousel||!progress||!status)return;const max=Math.max(0,carousel.scrollWidth-carousel.clientWidth),ratio=max?carousel.scrollLeft/max:0;progress.style.width=Math.max(12.5,ratio*100)+'%';const total=Math.max(1,filtered.length);status.textContent=String(Math.min(total,Math.max(1,Math.round(ratio*(total-1))+1))).padStart(2,'0')+' / '+String(total).padStart(2,'0')}
 if(carousel)carousel.addEventListener('scroll',updateProgress,{passive:true});
