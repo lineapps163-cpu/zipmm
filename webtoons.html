@@ -14,21 +14,18 @@
 </style></head><body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a><nav class="desktop-nav"><a href="index.html">Home</a><a class="active" href="webtoons.html">Browse</a></nav></header>
 <main class="catalog"><span class="eyebrow">DISCOVER • READ • ENJOY</span><h1>ZIPMM <em>Browse</em></h1><p class="catalog-intro">Webtoon နဲ့ PDF FlipBook စာအုပ်တွေကို တစ်နေရာတည်းမှာ ရှာဖွေဖတ်ရှုနိုင်ပါတယ်။</p>
-<section class="admin-entry" id="adminEntry" style="display:block!important;visibility:visible!important">
-  <div class="admin-panel" id="adminPanel">
-    <h2>ZIPMM Admin</h2>
-    <p class="catalog-intro">Owner Login တစ်ကြိမ်ဝင်ပြီး သက်ဆိုင်ရာ Tab ထဲမှ စာအုပ်များတင်နိုင်ပါသည်။</p>
-    <form id="adminLogin" class="admin-form">
-      <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
-      <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
-      <button class="browse-tab" type="submit">Admin Sign in</button>
-    </form>
-    <p id="adminStatus" class="empty" role="status"></p>
-<div id="adminTools" hidden><div class="admin-head"><b>Owner Account</b><button class="browse-tab" id="adminSignOut" type="button">Sign out</button></div></div>
-  </div>
-</section>
 <div class="browse-tabs" role="tablist" aria-label="Browse categories"><button class="browse-tab" id="webtoonTab" role="tab" aria-selected="true" aria-controls="webtoonPanel">Webtoons</button><button class="browse-tab" id="flipbookTab" role="tab" aria-selected="false" aria-controls="flipbookPanel">3D FlipBooks</button></div>
-<section id="webtoonPanel" role="tabpanel" aria-labelledby="webtoonTab"><div id="webtoonAdminTools" hidden class="admin-panel"><h3>Webtoon တင်ရန်</h3><form id="adminSeriesForm" class="admin-form">
+<section id="webtoonPanel" role="tabpanel" aria-labelledby="webtoonTab"><section id="ownerAccess" class="admin-panel">
+  <h3>Owner Login</h3>
+  <form id="adminLogin" class="admin-form">
+    <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
+    <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+    <button class="browse-tab" type="submit">Sign in</button>
+  </form>
+  <p id="adminStatus" class="empty" role="status"></p>
+  <div id="adminTools" hidden><div class="admin-head"><b>Owner Account</b><button class="browse-tab" id="adminSignOut" type="button">Sign out</button></div></div>
+</section>
+<div id="webtoonAdminTools" hidden class="admin-panel"><h3>Webtoon စီမံရန်</h3><form id="adminSeriesForm" class="admin-form">
         <h3>Webtoon အသစ်တင်ရန်</h3>
         <label>Webtoon အမည်<input id="seriesTitle" maxlength="120" required></label>
         <label>အကြောင်းအရာ<textarea id="seriesSynopsis" maxlength="2000"></textarea></label>
@@ -45,7 +42,7 @@
         <label>စာမျက်နှာပုံများ (အစဉ်လိုက်၊ အများဆုံး 30 ပုံ)<input id="episodePages" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple required></label>
         <button class="browse-tab" type="submit">Upload Episode</button>
       </form><h3>မင်းတင်ထားသော Webtoons</h3><div id="adminSeriesList"></div></div><div id="webtoonGrid" class="webtoon-grid"><p class="empty">Webtoon များကို ဖတ်ရှုနေပါသည်…</p></div></section>
-<section id="flipbookPanel" role="tabpanel" aria-labelledby="flipbookTab" hidden><div id="flipbookAdminTools" hidden class="admin-panel"><h3>3D FlipBook တင်ရန်</h3><form id="adminFlipbookForm" class="admin-form">
+<section id="flipbookPanel" role="tabpanel" aria-labelledby="flipbookTab" hidden><div id="flipbookAdminTools" hidden class="admin-panel"><h3>3D FlipBooks စီမံရန်</h3><form id="adminFlipbookForm" class="admin-form">
         <h3>PDF 3D FlipBook တင်ရန်</h3>
         <label>စာအုပ်အမည်<input id="flipbookTitle" maxlength="160" required></label>
         <label>အကြောင်းအရာ<textarea id="flipbookDescription" maxlength="2000"></textarea></label>
