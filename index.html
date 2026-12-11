@@ -39,13 +39,13 @@
   </style>
 </head>
 <body class="home-mangadex">
-  <div id="zipmmSplash" role="status" aria-live="polite"><div class="splash-inner"><img class="splash-logo" src="assets/zipmm-icon.svg" alt="ZIPMM logo"><h1 class="splash-name">ZIPMM</h1><p class="splash-tag">READ · EXPLORE · CREATE</p><div class="splash-orbit"><span>▤</span></div><p class="splash-loading">Loading your next world...</p><div class="splash-track"><i></i></div><p class="splash-note">Webtoons · FlipBooks · Community</p></div></div>
+  <div id="zipmmSplash" role="status" aria-live="polite"><div class="splash-inner"><img class="splash-logo" src="assets/zipmm-icon.svg" alt="ZIPMM logo"><h1 class="splash-name">ZIPMM</h1><p class="splash-tag">READ · EXPLORE · CREATE</p><div class="splash-orbit"><span>▤</span></div><p class="splash-loading">Loading your next world...</p><div class="splash-track"><i></i></div><p class="splash-note">Webtoons · FlipBooks</p></div></div>
   <script>(()=>{const splash=document.getElementById("zipmmSplash"),started=Date.now();let hidden=false;const hide=()=>{if(hidden)return;hidden=true;setTimeout(()=>splash?.classList.add("is-hidden"),Math.max(0,1450-(Date.now()-started)))};window.addEventListener("zipmm:ready",hide,{once:true});window.addEventListener("load",()=>{Promise.resolve(window.zipmmReady).catch(()=>{}).finally(hide)},{once:true});setTimeout(hide,12000)})();</script>
   <header class="topbar">
     <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
     <a class="brand" href="index.html" aria-label="ZIPMM home"><span class="brand-mark">Z</span><span>ZIP<span class="brand-accent">MM</span></span></a>
     <nav class="desktop-nav" id="mainNav" aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a><a href="webtoons.html">Browse</a><a href="#genres">Genres</a><a href="#library">Library</a><a href="community.html">Community</a>
+      <a class="active" href="index.html">Home</a><a href="webtoons.html">Browse</a><a href="#genres">Genres</a><a href="#library">Library</a>
     </nav>
     <div class="top-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
