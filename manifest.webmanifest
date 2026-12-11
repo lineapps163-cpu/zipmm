@@ -1,1 +1,1 @@
-{"name":"ZIPMM Webtoon","short_name":"ZIPMM","start_url":"./","display":"standalone","background_color":"#101018","theme_color":"#101018","description":"Discover and read webtoons on ZIPMM.","icons":[]}
+{"name":"ZIPMM","short_name":"ZIPMM","start_url":"./","display":"standalone","background_color":"#100b27","theme_color":"#170d2c","description":"Read, explore and create on ZIPMM.","icons":[{"src":"assets/zipmm-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
