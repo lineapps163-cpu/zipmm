@@ -95,3 +95,35 @@ body.home-mangadex{background:#111113!important;color:#e5e5e7!important;font-fam
  .home-footer{padding:18px 12px!important}
 }
 @media(min-width:761px){.home-mangadex .menu-btn{display:none!important}}
+
+/* Multi-shelf ZIPMM discovery homepage */
+.home-mangadex .home-content{max-width:1180px}
+.home-mangadex .home-intro{border-bottom:1px solid #343438}
+.home-mangadex .shelf-section{padding-top:25px}
+.home-mangadex .shelf-wrap{position:relative;min-width:0}
+.home-mangadex .shelf-wrap .comic-carousel{scroll-behavior:smooth;scroll-snap-type:x mandatory}
+.home-mangadex .shelf-wrap .comic-card{scroll-snap-align:start}
+.home-mangadex .shelf-arrow{position:absolute;z-index:4;top:40%;width:32px;height:42px;border:1px solid #55565c;background:#19191ddd;color:#f2f2f4;border-radius:4px;font-size:25px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.home-mangadex .shelf-wrap:hover .shelf-arrow,.home-mangadex .shelf-arrow:focus{opacity:1}
+.home-mangadex .shelf-arrow.prev{left:-12px}
+.home-mangadex .shelf-arrow.next{right:-12px}
+.home-mangadex .home-section-head h2{font-size:19px}
+.home-mangadex .home-section-head h2 span{color:#d87561}
+.home-mangadex .latest-updates{max-width:850px}
+.home-mangadex .update-row{min-height:76px}
+.home-mangadex .update-row>img{width:51px;height:62px}
+.home-mangadex .library-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}
+.home-mangadex .library-grid .comic-card{width:auto!important}
+.home-mangadex .library-grid .cover{height:auto!important;aspect-ratio:3/4!important}
+.home-mangadex .library-count{font-size:11px;color:#aaa}
+@media(max-width:760px){
+ .home-mangadex .shelf-arrow{display:none}
+ .home-mangadex .home-content{padding:15px 12px 40px}
+ .home-mangadex .home-section{padding-top:21px}
+ .home-mangadex .comic-carousel{grid-auto-columns:31.5%!important;gap:9px!important}
+ .home-mangadex .comic-card{width:auto!important}
+ .home-mangadex .home-section-head h2{font-size:16px}
+ .home-mangadex .latest-updates{width:100%}
+ .home-mangadex .update-row{min-height:68px}
+}
+@media(max-width:380px){.home-mangadex .comic-carousel{grid-auto-columns:39%!important}}
