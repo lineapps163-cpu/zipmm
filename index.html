@@ -39,25 +39,44 @@
 
   <main id="home" class="home-content">
     <section class="home-intro">
-      <div><span class="home-kicker">ZIPMM • WEBTOON LIBRARY</span><h1>Find your next <span>read.</span></h1><p>Discover stories, follow updates, and keep reading.</p></div>
+      <div><span class="home-kicker">ZIPMM • WEBTOON DISCOVERY</span><h1>Discover your next <span>world.</span></h1><p>New stories, fresh chapters, and creator-made comics.</p></div>
       <a href="webtoons.html" class="browse-link">Browse all <span>→</span></a>
     </section>
 
-    <section class="home-section" id="explore">
-      <div class="home-section-head"><h2>Featured <span>Webtoons</span></h2><a href="webtoons.html">View all <b>→</b></a></div>
-      <div class="comic-carousel" id="comicGrid" aria-label="Featured Webtoons" tabindex="0"></div>
-      <div class="carousel-controls home-carousel-controls"><button class="carousel-arrow" id="slidePrev" aria-label="Previous">‹</button><span id="carouselStatus">01 / 01</span><button class="carousel-arrow" id="slideNext" aria-label="Next">›</button></div>
-      <div class="progress-track home-progress"><i id="carouselProgress"></i></div>
+    <section class="home-section" id="featured">
+      <div class="home-section-head"><h2>Recently <span>Added</span></h2><a href="webtoons.html">View all <b>→</b></a></div>
+      <div class="shelf-wrap"><button class="shelf-arrow prev" data-scroll="-1" data-target="comicGrid" aria-label="Scroll left">‹</button><div class="comic-carousel" id="comicGrid" aria-label="Recently added Webtoons" tabindex="0"></div><button class="shelf-arrow next" data-scroll="1" data-target="comicGrid" aria-label="Scroll right">›</button></div>
+      <div class="carousel-controls home-carousel-controls"><span id="carouselStatus">01 / 01</span></div><div class="progress-track home-progress"><i id="carouselProgress"></i></div>
+    </section>
+
+    <section class="home-section shelf-section" id="actionShelf">
+      <div class="home-section-head"><h2>Action &amp; <span>Adventure</span></h2><a href="webtoons.html">Explore <b>→</b></a></div>
+      <div class="shelf-wrap"><button class="shelf-arrow prev" data-scroll="-1" data-target="actionGrid" aria-label="Scroll left">‹</button><div class="comic-carousel" id="actionGrid" tabindex="0"></div><button class="shelf-arrow next" data-scroll="1" data-target="actionGrid" aria-label="Scroll right">›</button></div>
+    </section>
+
+    <section class="home-section shelf-section" id="romanceShelf">
+      <div class="home-section-head"><h2>Romance &amp; <span>Drama</span></h2><a href="webtoons.html">Explore <b>→</b></a></div>
+      <div class="shelf-wrap"><button class="shelf-arrow prev" data-scroll="-1" data-target="romanceGrid" aria-label="Scroll left">‹</button><div class="comic-carousel" id="romanceGrid" tabindex="0"></div><button class="shelf-arrow next" data-scroll="1" data-target="romanceGrid" aria-label="Scroll right">›</button></div>
     </section>
 
     <section class="genre-strip" id="genres">
-      <div class="home-section-head"><h2>Browse <span>Genres</span></h2></div>
-      <div class="genre-list"><button data-genre="Action">Action</button><button data-genre="Adventure">Adventure</button><button data-genre="Comedy">Comedy</button><button data-genre="Drama">Drama</button><button data-genre="Fantasy">Fantasy</button><button data-genre="Mystery">Mystery</button><button data-genre="Romance">Romance</button></div>
+      <div class="home-section-head"><h2>Browse <span>Genres</span></h2><a href="webtoons.html">All genres <b>→</b></a></div>
+      <div class="genre-list"><button data-genre="Action">Action</button><button data-genre="Adventure">Adventure</button><button data-genre="Comedy">Comedy</button><button data-genre="Drama">Drama</button><button data-genre="Fantasy">Fantasy</button><button data-genre="Mystery">Mystery</button><button data-genre="Romance">Romance</button><button data-genre="Supernatural">Supernatural</button><button data-genre="Thriller">Thriller</button></div>
+    </section>
+
+    <section class="home-section shelf-section" id="fantasyShelf">
+      <div class="home-section-head"><h2>Fantasy &amp; <span>Supernatural</span></h2><a href="webtoons.html">Explore <b>→</b></a></div>
+      <div class="shelf-wrap"><button class="shelf-arrow prev" data-scroll="-1" data-target="fantasyGrid" aria-label="Scroll left">‹</button><div class="comic-carousel" id="fantasyGrid" tabindex="0"></div><button class="shelf-arrow next" data-scroll="1" data-target="fantasyGrid" aria-label="Scroll right">›</button></div>
     </section>
 
     <section class="home-section updates-section">
-      <div class="home-section-head"><h2>Recently <span>Added</span></h2><a href="webtoons.html">View all <b>→</b></a></div>
-      <div id="latestUpdates" class="latest-updates"><p class="empty-state">Loading latest titles…</p></div>
+      <div class="home-section-head"><h2>Latest <span>Episodes</span></h2><a href="webtoons.html">Browse titles <b>→</b></a></div>
+      <div id="latestUpdates" class="latest-updates"><p class="empty-state">Loading latest episodes…</p></div>
+    </section>
+
+    <section class="home-section shelf-section" id="discoverShelf">
+      <div class="home-section-head"><h2>More to <span>Discover</span></h2><a href="webtoons.html">View all <b>→</b></a></div>
+      <div class="shelf-wrap"><button class="shelf-arrow prev" data-scroll="-1" data-target="discoverGrid" aria-label="Scroll left">‹</button><div class="comic-carousel" id="discoverGrid" tabindex="0"></div><button class="shelf-arrow next" data-scroll="1" data-target="discoverGrid" aria-label="Scroll right">›</button></div>
     </section>
 
     <section class="home-section" id="library">
